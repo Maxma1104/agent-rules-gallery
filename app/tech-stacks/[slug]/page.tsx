@@ -32,12 +32,12 @@ export async function generateMetadata({ params }: StackPageProps): Promise<Meta
     title: `${stack.language} AGENTS.md Examples | Agent Rules Gallery`,
     description,
     alternates: {
-      canonical: `${SITE_URL}/stacks/${stack.slug}`,
+      canonical: `${SITE_URL}/tech-stacks/${stack.slug}`,
     },
     openGraph: {
       title: `${stack.language} AGENTS.md Examples`,
       description,
-      url: `${SITE_URL}/stacks/${stack.slug}`,
+      url: `${SITE_URL}/tech-stacks/${stack.slug}`,
       type: "website",
       images: [
         {

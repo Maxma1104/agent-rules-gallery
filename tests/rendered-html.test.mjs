@@ -99,7 +99,7 @@ test("keeps sources fixed, honest, indexable, and the preview removed", async ()
 
 test("renders indexable stack, pattern, and sitemap routes", async () => {
   const [stackResponse, patternResponse, sitemapResponse] = await Promise.all([
-    render("/stacks/typescript"),
+    render("/tech-stacks/typescript"),
     render("/patterns/safety"),
     render("/sitemap.xml"),
   ]);
@@ -119,6 +119,9 @@ test("renders indexable stack, pattern, and sitemap routes", async () => {
   assert.equal(sitemapResponse.status, 200);
   assert.match(sitemapResponse.headers.get("content-type") ?? "", /application\/xml/);
   const sitemapXml = await sitemapResponse.text();
-  assert.match(sitemapXml, /<loc>https:\/\/agent-rules-gallery[^<]*\/stacks\/typescript<\/loc>/);
+  assert.match(
+    sitemapXml,
+    /<loc>https:\/\/agent-rules-gallery[^<]*\/tech-stacks\/typescript<\/loc>/,
+  );
   assert.match(sitemapXml, /<loc>https:\/\/agent-rules-gallery[^<]*\/patterns\/safety<\/loc>/);
 });

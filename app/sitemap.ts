@@ -13,13 +13,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${SITE_URL}/stacks`,
+      url: `${SITE_URL}/tech-stacks`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     ...indexableStacks.map((stack) => ({
-      url: `${SITE_URL}/stacks/${stack.slug}`,
+      url: `${SITE_URL}/tech-stacks/${stack.slug}`,
       lastModified,
       changeFrequency: "weekly" as const,
       priority: 0.8,

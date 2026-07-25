@@ -46,7 +46,7 @@ function SourceCard({ source }: { source: AgentExample }) {
           <dt>Stack</dt>
           <dd>
             {stack ? (
-              <Link href={`/stacks/${stack.slug}`}>{source.language}</Link>
+          <Link href={`/tech-stacks/${stack.slug}`}>{source.language}</Link>
             ) : (
               source.language
             )}
@@ -77,7 +77,7 @@ function DirectoryHeader() {
       </Link>
       <nav aria-label="Directory navigation">
         <Link href="/#catalog">Index</Link>
-        <Link href="/stacks">Stacks</Link>
+        <Link href="/tech-stacks">Stacks</Link>
         <Link href="/patterns">Patterns</Link>
         <Link href="/#starter">Starter</Link>
       </nav>

@@ -6,7 +6,7 @@ for AI coding agents.
 ## Canonical links
 
 - Website: https://agent-rules-gallery.hijo-luna-2050.chatgpt.site
-- Stack directory: https://agent-rules-gallery.hijo-luna-2050.chatgpt.site/stacks
+- Stack directory: https://agent-rules-gallery.hijo-luna-2050.chatgpt.site/tech-stacks
 - Pattern directory: https://agent-rules-gallery.hijo-luna-2050.chatgpt.site/patterns
 - GitHub: https://github.com/Maxma1104/agent-rules-gallery
 - Dataset: https://raw.githubusercontent.com/Maxma1104/agent-rules-gallery/main/data/sources.json

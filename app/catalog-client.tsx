@@ -323,11 +323,11 @@ export function CatalogClient() {
         </div>
 
         <nav className="stack-directory-links" aria-label="Browse indexable stack pages">
-          <Link className="stack-directory-links__label" href="/stacks">
+          <Link className="stack-directory-links__label" href="/tech-stacks">
             Stack pages
           </Link>
           {indexableStacks.map((item) => (
-            <Link key={item.slug} href={`/stacks/${item.slug}`}>
+            <Link key={item.slug} href={`/tech-stacks/${item.slug}`}>
               {item.language} <span>{item.count}</span>
             </Link>
           ))}

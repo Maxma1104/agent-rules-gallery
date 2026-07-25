@@ -87,7 +87,7 @@ export default async function PatternPage({ params }: PatternPageProps) {
       sources={sources}
       relatedTitle={`Stacks containing ${TAG_LABELS[tag].toLowerCase()} guidance`}
       relatedLinks={relatedStacks.map((stack) => ({
-        href: `/stacks/${stack.slug}`,
+        href: `/tech-stacks/${stack.slug}`,
         label: stack.language,
         meta: `${stack.matchingCount} matching sources`,
         description: `${stack.count} total indexed ${stack.language} sources.`,

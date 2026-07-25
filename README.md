@@ -38,7 +38,7 @@ The index currently covers TypeScript, Python, Go, Rust, C, C++, Java,
 JavaScript, Kotlin, Swift, and other project stacks.
 
 You can also open dedicated, indexable directories for
-[technology stacks](https://agent-rules-gallery.hijo-luna-2050.chatgpt.site/stacks)
+[technology stacks](https://agent-rules-gallery.hijo-luna-2050.chatgpt.site/tech-stacks)
 and
 [rule patterns](https://agent-rules-gallery.hijo-luna-2050.chatgpt.site/patterns).
 
@@ -151,7 +151,7 @@ upstream changes.
 │   ├── globals.css         # responsive visual system
 │   ├── patterns/           # indexable pattern directory and detail pages
 │   ├── sitemap.ts          # generated route inventory
-│   ├── stacks/             # indexable stack directory and detail pages
+│   ├── tech-stacks/        # indexable stack directory and detail pages
 │   └── page.tsx
 ├── data/
 │   └── sources.json        # 100 fixed sources plus integrity fingerprints
