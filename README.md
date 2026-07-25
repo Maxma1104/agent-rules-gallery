@@ -37,6 +37,11 @@ The fastest path is the
 The index currently covers TypeScript, Python, Go, Rust, C, C++, Java,
 JavaScript, Kotlin, Swift, and other project stacks.
 
+You can also open dedicated, indexable directories for
+[technology stacks](https://agent-rules-gallery.hijo-luna-2050.chatgpt.site/stacks)
+and
+[rule patterns](https://agent-rules-gallery.hijo-luna-2050.chatgpt.site/patterns).
+
 ## Why this `AGENTS.md` collection exists
 
 `AGENTS.md` is easy to create and surprisingly hard to write well. Generic
@@ -142,7 +147,11 @@ upstream changes.
 ├── app/
 │   ├── catalog-data.ts     # source manifest and descriptive tags
 │   ├── catalog-client.tsx  # search, filters, patterns, starter builder
+│   ├── discovery-page.tsx  # shared stack and pattern directory UI
 │   ├── globals.css         # responsive visual system
+│   ├── patterns/           # indexable pattern directory and detail pages
+│   ├── sitemap.ts          # generated route inventory
+│   ├── stacks/             # indexable stack directory and detail pages
 │   └── page.tsx
 ├── data/
 │   └── sources.json        # 100 fixed sources plus integrity fingerprints
@@ -184,6 +193,7 @@ npm run sources:verify-remote
 - [x] Source-backed founding index
 - [x] Search and stack filters
 - [x] Repeated-pattern view
+- [x] Indexable stack and pattern directories
 - [x] Stack-aware starter builder
 - [x] Responsive and reduced-motion support
 - [x] Expand to 100 reviewed sources

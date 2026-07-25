@@ -1,30 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   examples,
+  indexableStacks,
   languageOrder,
+  patternSummaries,
   snapshotDate,
+  TAG_DESCRIPTIONS,
   TAG_LABELS,
   type AgentExample,
-  type RuleTag,
 } from "./catalog-data";
 
 const REPOSITORY_URL = "https://github.com/Maxma1104/agent-rules-gallery";
 const SUBMIT_SOURCE_URL = `${REPOSITORY_URL}/issues/new?template=add-source.yml`;
 const DATASET_URL = `${REPOSITORY_URL}/blob/main/data/sources.json`;
 const METHODOLOGY_URL = `${REPOSITORY_URL}/blob/main/docs/METHODOLOGY.md`;
-
-const patternDescriptions: Record<RuleTag, string> = {
-  tests: "Name the exact test command and the smallest useful test scope.",
-  scope: "Tell the agent where rules apply and when a nested file takes over.",
-  safety: "Write hard boundaries for destructive, sensitive, or irreversible work.",
-  style: "Point to the formatter and existing conventions instead of restating a style guide.",
-  verify: "Define the evidence required before the agent can call work complete.",
-  git: "Protect existing work and make commit or pull-request expectations explicit.",
-  generated: "Identify generated files and the command that owns them.",
-  docs: "Show where architecture, contribution, and operational context live.",
-};
 
 const stackPresets: Record<string, { install: string; test: string; build: string; style: string }> = {
   "TypeScript / Next.js": {
@@ -180,17 +172,6 @@ export function CatalogClient() {
     });
   }, [language, query]);
 
-  const patternCounts = useMemo(
-    () =>
-      (Object.keys(TAG_LABELS) as RuleTag[])
-        .map((tag) => ({
-          tag,
-          count: examples.filter((example) => example.tags.includes(tag)).length,
-        }))
-        .sort((a, b) => b.count - a.count),
-    [],
-  );
-
   const totalStars = examples.reduce((sum, example) => sum + example.stars, 0);
   const starter = buildStarter(stack, generatorOptions);
 
@@ -341,6 +322,17 @@ export function CatalogClient() {
           </div>
         </div>
 
+        <nav className="stack-directory-links" aria-label="Browse indexable stack pages">
+          <Link className="stack-directory-links__label" href="/stacks">
+            Stack pages
+          </Link>
+          {indexableStacks.map((item) => (
+            <Link key={item.slug} href={`/stacks/${item.slug}`}>
+              {item.language} <span>{item.count}</span>
+            </Link>
+          ))}
+        </nav>
+
         <p className="result-count" aria-live="polite">
           Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} verified sources
         </p>
@@ -395,13 +387,16 @@ export function CatalogClient() {
         </div>
 
         <div className="pattern-grid">
-          {patternCounts.map(({ tag, count }, index) => (
+          {patternSummaries.map(({ tag, count }, index) => (
             <article className="pattern-card" key={tag}>
               <div className="pattern-card__index">{String(index + 1).padStart(2, "0")}</div>
               <div>
                 <p>{count}/{examples.length} sources</p>
                 <h3>{TAG_LABELS[tag]}</h3>
-                <p>{patternDescriptions[tag]}</p>
+                <p>{TAG_DESCRIPTIONS[tag]}</p>
+                <Link className="pattern-card__link" href={`/patterns/${tag}`}>
+                  Explore this pattern <span aria-hidden="true">→</span>
+                </Link>
               </div>
               <div className="pattern-meter" aria-label={`${count} of ${examples.length} sources`}>
                 <span style={{ width: `${(count / examples.length) * 100}%` }} />

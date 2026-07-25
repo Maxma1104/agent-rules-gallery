@@ -4,13 +4,13 @@ import test from "node:test";
 
 const templateRoot = new URL("../", import.meta.url);
 
-async function render() {
+async function render(path = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", {
+    new Request(new URL(path, "http://localhost"), {
       headers: { accept: "text/html" },
     }),
     {
@@ -57,7 +57,7 @@ test("keeps sources fixed, honest, indexable, and the preview removed", async ()
     layout,
     packageJson,
     robots,
-    sitemap,
+    sitemapModule,
     addSourceIssue,
   ] =
     await Promise.all([
@@ -68,7 +68,7 @@ test("keeps sources fixed, honest, indexable, and the preview removed", async ()
       readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
       readFile(new URL("../package.json", import.meta.url), "utf8"),
       readFile(new URL("../public/robots.txt", import.meta.url), "utf8"),
-      readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+      readFile(new URL("../app/sitemap.ts", import.meta.url), "utf8"),
       readFile(new URL("../.github/ISSUE_TEMPLATE/add-source.yml", import.meta.url), "utf8"),
     ]);
 
@@ -86,7 +86,8 @@ test("keeps sources fixed, honest, indexable, and the preview removed", async ()
   assert.match(layout, /alternates/);
   assert.match(layout, /application\/ld\+json/);
   assert.match(robots, /Sitemap: https:\/\/agent-rules-gallery/);
-  assert.match(sitemap, /<loc>https:\/\/agent-rules-gallery/);
+  assert.match(sitemapModule, /indexableStacks/);
+  assert.match(sitemapModule, /patternSummaries/);
   assert.match(addSourceIssue, /Fixed AGENTS\.md URL/);
   assert.match(addSourceIssue, /full 40-character commit SHA/);
   assert.match(addSourceIssue, /Repository license/);
@@ -94,4 +95,30 @@ test("keeps sources fixed, honest, indexable, and the preview removed", async ()
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 
   await assert.rejects(access(new URL("app/_sites-preview", templateRoot)));
+});
+
+test("renders indexable stack, pattern, and sitemap routes", async () => {
+  const [stackResponse, patternResponse, sitemapResponse] = await Promise.all([
+    render("/stacks/typescript"),
+    render("/patterns/safety"),
+    render("/sitemap.xml"),
+  ]);
+
+  assert.equal(stackResponse.status, 200);
+  const stackHtml = await stackResponse.text();
+  assert.match(stackHtml, /<title>TypeScript AGENTS\.md Examples/);
+  assert.match(stackHtml, /Real AGENTS\.md examples for TypeScript repositories/);
+  assert.match(stackHtml, /<dt>29<\/dt><dd>fixed sources<\/dd>/);
+
+  assert.equal(patternResponse.status, 200);
+  const patternHtml = await patternResponse.text();
+  assert.match(patternHtml, /<title>Safety Rules in AGENTS\.md/);
+  assert.match(patternHtml, /Safety rules in real AGENTS\.md files/);
+  assert.match(patternHtml, /<dt>82<\/dt><dd>fixed sources<\/dd>/);
+
+  assert.equal(sitemapResponse.status, 200);
+  assert.match(sitemapResponse.headers.get("content-type") ?? "", /application\/xml/);
+  const sitemapXml = await sitemapResponse.text();
+  assert.match(sitemapXml, /<loc>https:\/\/agent-rules-gallery[^<]*\/stacks\/typescript<\/loc>/);
+  assert.match(sitemapXml, /<loc>https:\/\/agent-rules-gallery[^<]*\/patterns\/safety<\/loc>/);
 });
