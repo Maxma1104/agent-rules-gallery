@@ -1,16 +1,18 @@
 <div align="center">
 
-# Agent Rules Gallery
+# Agent Rules Gallery — 100 Real-World `AGENTS.md` Examples
 
-### Stop guessing what belongs in `AGENTS.md`.
+### Search real agent instructions. Compare patterns. Build a smaller `AGENTS.md`.
 
-100 real instruction files from open-source repositories—indexed by stack,
-scope, and safety pattern. Every example points to a fixed source commit and
-stores an integrity fingerprint.
+A searchable collection of 100 real-world `AGENTS.md` examples for AI coding
+agents. Browse by stack, compare testing and safety patterns, or generate a
+source-backed `AGENTS.md` template. Every example points to a fixed Git commit
+and stores an integrity fingerprint.
 
 [Open the live gallery](https://agent-rules-gallery.hijo-luna-2050.chatgpt.site) ·
-[Browse the sources](#browse-selected-sources) ·
-[Study the patterns](#what-the-index-measures) ·
+[Browse 100 examples](#browse-real-world-agentsmd-examples) ·
+[Compare patterns](#compare-agentsmd-patterns) ·
+[Build a template](#generate-an-agentsmd-template) ·
 [Contribute a source](CONTRIBUTING.md) ·
 [Read the methodology](docs/METHODOLOGY.md)
 
@@ -22,7 +24,20 @@ stores an integrity fingerprint.
 
 ---
 
-## Why this exists
+## Find an `AGENTS.md` example for your stack
+
+The fastest path is the
+[interactive gallery](https://agent-rules-gallery.hijo-luna-2050.chatgpt.site):
+
+1. Search for a language, repository, or rule topic.
+2. Open the fixed GitHub source and read it in repository context.
+3. Compare its rules with the eight repeated patterns.
+4. Use the starter builder only as a small base—not a universal answer.
+
+The index currently covers TypeScript, Python, Go, Rust, C, C++, Java,
+JavaScript, Kotlin, Swift, and other project stacks.
+
+## Why this `AGENTS.md` collection exists
 
 `AGENTS.md` is easy to create and surprisingly hard to write well. Generic
 templates usually produce generic rules. Large instruction dumps consume
@@ -57,7 +72,7 @@ repository → full commit SHA → fixed AGENTS.md → SHA-256 fingerprint
 > Repository stars are captured only to help discovery. They are not treated as
 > evidence that an `AGENTS.md` file is effective.
 
-## Browse selected sources
+## Browse real-world `AGENTS.md` examples
 
 | Repository | Stack | What makes the file interesting | Source |
 | --- | --- | --- | --- |
@@ -73,7 +88,7 @@ repository → full commit SHA → fixed AGENTS.md → SHA-256 fingerprint
 The interactive gallery includes all 100 sources, filters, source metadata,
 pattern counts, and a stack-aware starter builder.
 
-## What the index measures
+## Compare `AGENTS.md` patterns
 
 The current taxonomy is deliberately small:
 
@@ -90,6 +105,35 @@ The current taxonomy is deliberately small:
 
 These tags describe content. They do not prove that a rule improves an agent.
 See [the methodology](docs/METHODOLOGY.md) for inclusion and evidence rules.
+
+## Generate an `AGENTS.md` template
+
+The [starter builder](https://agent-rules-gallery.hijo-luna-2050.chatgpt.site/#starter)
+generates a compact starting file for TypeScript/Next.js, Python, Go, or Rust.
+It can include:
+
+- destructive-action boundaries;
+- generated-file ownership;
+- Git and publishing boundaries;
+- real install, test, and build command placeholders.
+
+The output is intentionally short. Replace every placeholder with commands from
+your repository and delete any rule you cannot enforce.
+
+## Verify the source index
+
+The machine-readable dataset is available at
+[`data/sources.json`](data/sources.json). Each record includes a full Git commit
+URL, descriptive tags, a pinned-content SHA-256 fingerprint, and the upstream
+fingerprint observed on the snapshot date.
+
+```bash
+npm run sources:verify
+npm run sources:verify-remote
+```
+
+The scheduled GitHub Actions workflow checks pinned files and detects later
+upstream changes.
 
 ## Project structure
 
@@ -135,7 +179,7 @@ Verify every pinned source against GitHub:
 npm run sources:verify-remote
 ```
 
-## Road to the public launch
+## Roadmap
 
 - [x] Source-backed founding index
 - [x] Search and stack filters

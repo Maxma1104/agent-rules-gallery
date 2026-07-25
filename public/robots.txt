@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agent-rules-gallery.hijo-luna-2050.chatgpt.site/sitemap.xml

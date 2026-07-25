@@ -31,7 +31,10 @@ test("server-renders the source-backed gallery", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Agent Rules Gallery/);
+  assert.match(html, /<title>100 Real-World AGENTS\.md Examples/);
+  assert.match(html, /rel="canonical"/);
+  assert.match(html, /application\/ld\+json/);
+  assert.match(html, /"@type":"Dataset"/);
   assert.match(html, /Stop guessing/);
   assert.match(html, /SOURCE VERIFIED/);
   assert.match(html, /SOURCE INDEX/);
@@ -42,15 +45,18 @@ test("server-renders the source-backed gallery", async () => {
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });
 
-test("keeps sources fixed, honest, and the preview removed", async () => {
-  const [catalogModule, data, css, page, layout, packageJson] = await Promise.all([
-    readFile(new URL("../app/catalog-data.ts", import.meta.url), "utf8"),
-    readFile(new URL("../data/sources.json", import.meta.url), "utf8"),
-    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../package.json", import.meta.url), "utf8"),
-  ]);
+test("keeps sources fixed, honest, indexable, and the preview removed", async () => {
+  const [catalogModule, data, css, page, layout, packageJson, robots, sitemap] =
+    await Promise.all([
+      readFile(new URL("../app/catalog-data.ts", import.meta.url), "utf8"),
+      readFile(new URL("../data/sources.json", import.meta.url), "utf8"),
+      readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+      readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+      readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+      readFile(new URL("../package.json", import.meta.url), "utf8"),
+      readFile(new URL("../public/robots.txt", import.meta.url), "utf8"),
+      readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    ]);
 
   const sources = JSON.parse(data);
   const fixedSourceUrls =
@@ -62,7 +68,11 @@ test("keeps sources fixed, honest, and the preview removed", async () => {
   assert.match(css, /--orange:\s*#ff5429/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(page, /<CatalogClient \/>/);
-  assert.match(layout, /Agent Rules Gallery/);
+  assert.match(layout, /AGENTS\.md examples/);
+  assert.match(layout, /alternates/);
+  assert.match(layout, /application\/ld\+json/);
+  assert.match(robots, /Sitemap: https:\/\/agent-rules-gallery/);
+  assert.match(sitemap, /<loc>https:\/\/agent-rules-gallery/);
   assert.match(packageJson, /"name": "awesome-agents-md"/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 

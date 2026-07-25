@@ -3,6 +3,11 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 
+const SITE_URL = "https://agent-rules-gallery.hijo-luna-2050.chatgpt.site";
+const REPOSITORY_URL = "https://github.com/Maxma1104/agent-rules-gallery";
+const DESCRIPTION =
+  "Browse 100 real-world AGENTS.md examples for AI coding agents. Search by stack, compare testing and safety patterns, and generate a source-backed template.";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -21,23 +26,61 @@ export async function generateMetadata(): Promise<Metadata> {
   const image = new URL("/og.png", metadataBase).toString();
 
   return {
-    title: "Agent Rules Gallery — Real AGENTS.md files, indexed",
-    description:
-      "Browse source-backed AGENTS.md files from serious open-source repositories, study repeated patterns, and build a small starter for your stack.",
+    title: "100 Real-World AGENTS.md Examples | Agent Rules Gallery",
+    description: DESCRIPTION,
+    applicationName: "Agent Rules Gallery",
+    authors: [{ name: "Maxma1104", url: "https://github.com/Maxma1104" }],
+    creator: "Maxma1104",
+    publisher: "Agent Rules Gallery",
+    keywords: [
+      "AGENTS.md examples",
+      "AGENTS.md template",
+      "AI coding agents",
+      "coding agent instructions",
+      "OpenAI Codex instructions",
+      "repository instructions",
+      "agent rules",
+      "prompt engineering",
+    ],
+    alternates: {
+      canonical: SITE_URL,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     metadataBase,
     openGraph: {
-      title: "Stop guessing what belongs in AGENTS.md",
-      description:
-        "Real instruction files from serious open-source repositories—indexed by stack, scope, and safety pattern.",
+      title: "100 Real-World AGENTS.md Examples",
+      description: DESCRIPTION,
       type: "website",
-      images: [{ url: image, width: 1731, height: 909, alt: "Agent Rules Gallery" }],
+      url: SITE_URL,
+      siteName: "Agent Rules Gallery",
+      images: [
+        {
+          url: image,
+          width: 1731,
+          height: 909,
+          alt: "Agent Rules Gallery — 100 verified AGENTS.md sources",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Stop guessing what belongs in AGENTS.md",
-      description:
-        "Real instruction files from serious open-source repositories—indexed and ready to study.",
+      title: "100 Real-World AGENTS.md Examples",
+      description: DESCRIPTION,
       images: [image],
+    },
+    category: "developer tools",
+    other: {
+      "github:repository": REPOSITORY_URL,
     },
   };
 }
@@ -47,11 +90,55 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "Agent Rules Gallery",
+        url: SITE_URL,
+        description: DESCRIPTION,
+        inLanguage: "en",
+      },
+      {
+        "@type": "Dataset",
+        "@id": `${SITE_URL}/#dataset`,
+        name: "100 Real-World AGENTS.md Examples",
+        description: DESCRIPTION,
+        url: SITE_URL,
+        isAccessibleForFree: true,
+        license: `${REPOSITORY_URL}/blob/main/LICENSE`,
+        creator: {
+          "@type": "Person",
+          name: "Maxma1104",
+          url: "https://github.com/Maxma1104",
+        },
+        distribution: {
+          "@type": "DataDownload",
+          contentUrl:
+            "https://raw.githubusercontent.com/Maxma1104/agent-rules-gallery/main/data/sources.json",
+          encodingFormat: "application/json",
+        },
+        keywords: [
+          "AGENTS.md",
+          "AI coding agents",
+          "coding agent instructions",
+          "repository instructions",
+        ],
+      },
+    ],
+  };
+
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </head>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
       </body>
     </html>

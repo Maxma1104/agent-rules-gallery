@@ -1,0 +1,17 @@
+# Agent Rules Gallery
+
+Agent Rules Gallery is a source-backed index of 100 real-world AGENTS.md files
+for AI coding agents.
+
+## Canonical links
+
+- Website: https://agent-rules-gallery.hijo-luna-2050.chatgpt.site
+- GitHub: https://github.com/Maxma1104/agent-rules-gallery
+- Dataset: https://raw.githubusercontent.com/Maxma1104/agent-rules-gallery/main/data/sources.json
+- Methodology: https://github.com/Maxma1104/agent-rules-gallery/blob/main/docs/METHODOLOGY.md
+
+## Evidence contract
+
+Every indexed file links to a full Git commit and stores a SHA-256 fingerprint.
+Tags describe observable content and do not claim measured effectiveness.
+Repository stars are dated discovery metadata, not a quality score.
