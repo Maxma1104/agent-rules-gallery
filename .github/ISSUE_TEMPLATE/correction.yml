@@ -1,0 +1,26 @@
+name: Correct or remove an entry
+description: Report inaccurate metadata, an unsupported summary, or a source-owner request
+title: "correction: "
+labels:
+  - correction
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      placeholder: owner/repository
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change?
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Supporting source
+      description: Link to the repository, license, source file, or maintainer statement.
+    validations:
+      required: true

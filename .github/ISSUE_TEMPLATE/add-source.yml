@@ -1,0 +1,48 @@
+name: Add a source
+description: Propose a public AGENTS.md file for the verified index
+title: "source: "
+labels:
+  - source-candidate
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sources are indexed, not ranked. Please pin the file to a full commit SHA.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      placeholder: owner/repository
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Fixed AGENTS.md URL
+      description: Use a GitHub blob URL containing a full 40-character commit SHA.
+      placeholder: https://github.com/owner/repo/blob/0123.../AGENTS.md
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Repository license
+      placeholder: MIT, Apache-2.0, or See source
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: What does this source add?
+      description: Name the stack, scope, or instruction pattern that is not already represented.
+    validations:
+      required: true
+  - type: checkboxes
+    id: affiliation
+    attributes:
+      label: Disclosure
+      options:
+        - label: I have disclosed whether I maintain or am affiliated with this repository.
+          required: true
+        - label: I checked the source manually and did not invent claims or metrics.
+          required: true
