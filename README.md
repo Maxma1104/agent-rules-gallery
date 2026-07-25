@@ -4,13 +4,17 @@
 
 ### Stop guessing what belongs in `AGENTS.md`.
 
-Real instruction files from serious open-source repositories—indexed by stack,
-scope, and safety pattern. Every example points to a fixed source commit.
+100 real instruction files from open-source repositories—indexed by stack,
+scope, and safety pattern. Every example points to a fixed source commit and
+stores an integrity fingerprint.
 
-[Browse the gallery](#browse-selected-sources) ·
+[Open the live gallery](https://agent-rules-gallery.hijo-luna-2050.chatgpt.site) ·
+[Browse the sources](#browse-selected-sources) ·
 [Study the patterns](#what-the-index-measures) ·
 [Contribute a source](CONTRIBUTING.md) ·
 [Read the methodology](docs/METHODOLOGY.md)
+
+[![Verify source index](https://github.com/Maxma1104/agent-rules-gallery/actions/workflows/verify-sources.yml/badge.svg)](https://github.com/Maxma1104/agent-rules-gallery/actions/workflows/verify-sources.yml)
 
 </div>
 
@@ -33,6 +37,21 @@ This project takes a stricter route:
 
 The index contains **100 verified sources**, **8 descriptive rule
 patterns**, and **0 invented examples**.
+
+## What makes this different
+
+This is not another directory of generic templates. Every card follows the same
+evidence chain:
+
+```text
+repository → full commit SHA → fixed AGENTS.md → SHA-256 fingerprint
+```
+
+- The source file is fetched directly from GitHub before inclusion.
+- Tags describe visible content; they do not pretend to measure effectiveness.
+- A scheduled check detects when the upstream file changes after the snapshot.
+- The starter builder is derived from repeated patterns but stays deliberately
+  small enough to adapt.
 
 > [!IMPORTANT]
 > Repository stars are captured only to help discovery. They are not treated as
