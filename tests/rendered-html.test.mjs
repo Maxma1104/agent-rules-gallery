@@ -40,13 +40,26 @@ test("server-renders the source-backed gallery", async () => {
   assert.match(html, /SOURCE INDEX/);
   assert.match(html, /REPEATED PATTERNS/);
   assert.match(html, /STARTER BUILDER/);
+  assert.match(html, /View on GitHub/);
+  assert.match(html, /issues\/new\?template=add-source\.yml/);
+  assert.match(html, /Propose a verified source/);
   assert.match(html, /<dt>100<\/dt><dd>fixed sources<\/dd>/);
   assert.match(html, /<dt>0<\/dt><dd>invented examples<\/dd>/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });
 
 test("keeps sources fixed, honest, indexable, and the preview removed", async () => {
-  const [catalogModule, data, css, page, layout, packageJson, robots, sitemap] =
+  const [
+    catalogModule,
+    data,
+    css,
+    page,
+    layout,
+    packageJson,
+    robots,
+    sitemap,
+    addSourceIssue,
+  ] =
     await Promise.all([
       readFile(new URL("../app/catalog-data.ts", import.meta.url), "utf8"),
       readFile(new URL("../data/sources.json", import.meta.url), "utf8"),
@@ -56,6 +69,7 @@ test("keeps sources fixed, honest, indexable, and the preview removed", async ()
       readFile(new URL("../package.json", import.meta.url), "utf8"),
       readFile(new URL("../public/robots.txt", import.meta.url), "utf8"),
       readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+      readFile(new URL("../.github/ISSUE_TEMPLATE/add-source.yml", import.meta.url), "utf8"),
     ]);
 
   const sources = JSON.parse(data);
@@ -73,6 +87,9 @@ test("keeps sources fixed, honest, indexable, and the preview removed", async ()
   assert.match(layout, /application\/ld\+json/);
   assert.match(robots, /Sitemap: https:\/\/agent-rules-gallery/);
   assert.match(sitemap, /<loc>https:\/\/agent-rules-gallery/);
+  assert.match(addSourceIssue, /Fixed AGENTS\.md URL/);
+  assert.match(addSourceIssue, /full 40-character commit SHA/);
+  assert.match(addSourceIssue, /Repository license/);
   assert.match(packageJson, /"name": "awesome-agents-md"/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 

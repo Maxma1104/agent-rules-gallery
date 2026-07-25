@@ -10,6 +10,11 @@ import {
   type RuleTag,
 } from "./catalog-data";
 
+const REPOSITORY_URL = "https://github.com/Maxma1104/agent-rules-gallery";
+const SUBMIT_SOURCE_URL = `${REPOSITORY_URL}/issues/new?template=add-source.yml`;
+const DATASET_URL = `${REPOSITORY_URL}/blob/main/data/sources.json`;
+const METHODOLOGY_URL = `${REPOSITORY_URL}/blob/main/docs/METHODOLOGY.md`;
+
 const patternDescriptions: Record<RuleTag, string> = {
   tests: "Name the exact test command and the smallest useful test scope.",
   scope: "Tell the agent where rules apply and when a nested file takes over.",
@@ -206,9 +211,12 @@ export function CatalogClient() {
           <a href="#catalog">Index</a>
           <a href="#patterns">Patterns</a>
           <a href="#starter">Starter</a>
+          <a href={SUBMIT_SOURCE_URL} target="_blank" rel="noreferrer">
+            Contribute
+          </a>
         </nav>
-        <a className="header-cta" href="#contribute">
-          Add a source <span aria-hidden="true">↗</span>
+        <a className="header-cta" href={REPOSITORY_URL} target="_blank" rel="noreferrer">
+          View on GitHub <span aria-hidden="true">↗</span>
         </a>
       </header>
 
@@ -359,6 +367,19 @@ export function CatalogClient() {
             <span aria-hidden="true">＋</span>
           </button>
         )}
+        <aside className="catalog-contribute" aria-labelledby="catalog-contribute-title">
+          <div>
+            <p className="section-number">MISSING A SOURCE?</p>
+            <h3 id="catalog-contribute-title">Help widen the evidence, not the hype.</h3>
+            <p>
+              Propose a public AGENTS.md file pinned to a full commit. The issue form asks for
+              the source, license, stack, and the observable pattern it adds.
+            </p>
+          </div>
+          <a href={SUBMIT_SOURCE_URL} target="_blank" rel="noreferrer">
+            Propose a verified source <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
       </section>
 
       <section className="patterns-section" id="patterns">
@@ -453,6 +474,17 @@ export function CatalogClient() {
               </button>
             </div>
             <pre><code>{starter}</code></pre>
+            <div className="starter-output__followup" aria-live="polite">
+              <span>
+                {copied
+                  ? "Copied. Keep the source-backed index within reach."
+                  : "The builder and its evidence are open source."}
+              </span>
+              <a href={REPOSITORY_URL} target="_blank" rel="noreferrer">
+                {copied ? "Star or save on GitHub" : "View on GitHub"}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -461,6 +493,14 @@ export function CatalogClient() {
         <div className="method-manifesto">
           <p className="section-number">04 / THE INDEX CONTRACT</p>
           <h2>Source first.<br />Summary second.<br />Hype never.</h2>
+          <div className="method-actions">
+            <a href={SUBMIT_SOURCE_URL} target="_blank" rel="noreferrer">
+              Submit a source <span aria-hidden="true">↗</span>
+            </a>
+            <a href={METHODOLOGY_URL} target="_blank" rel="noreferrer">
+              Read the methodology
+            </a>
+          </div>
         </div>
         <ol className="method-list">
           <li>
@@ -490,9 +530,9 @@ export function CatalogClient() {
           An independent, source-backed index. Not affiliated with the projects listed.
         </p>
         <div>
-          <a href="#catalog">Index</a>
-          <a href="#patterns">Patterns</a>
-          <a href="#starter">Starter</a>
+          <a href={REPOSITORY_URL} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={DATASET_URL} target="_blank" rel="noreferrer">Dataset</a>
+          <a href={SUBMIT_SOURCE_URL} target="_blank" rel="noreferrer">Contribute</a>
         </div>
       </footer>
     </main>
