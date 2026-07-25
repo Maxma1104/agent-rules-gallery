@@ -43,6 +43,12 @@ stale and must not be presented as live values.
 Licenses are taken from repository metadata when available. `See source` means
 the repository did not expose an unambiguous SPDX identifier during collection.
 
+Candidate discovery may use a public code index, but inclusion requires that the
+fixed file can be fetched directly from GitHub. Each record stores a SHA-256
+fingerprint of the pinned file and of the upstream file observed on the snapshot
+date. Automated checks validate pinned integrity and report later upstream
+changes for human review.
+
 ## Summaries
 
 Summaries must remain close to the source. Avoid:

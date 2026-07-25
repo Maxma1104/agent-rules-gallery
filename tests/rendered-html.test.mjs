@@ -37,24 +37,28 @@ test("server-renders the source-backed gallery", async () => {
   assert.match(html, /SOURCE INDEX/);
   assert.match(html, /REPEATED PATTERNS/);
   assert.match(html, /STARTER BUILDER/);
+  assert.match(html, /<dt>100<\/dt><dd>fixed sources<\/dd>/);
   assert.match(html, /<dt>0<\/dt><dd>invented examples<\/dd>/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });
 
 test("keeps sources fixed, honest, and the preview removed", async () => {
-  const [data, css, page, layout, packageJson] = await Promise.all([
+  const [catalogModule, data, css, page, layout, packageJson] = await Promise.all([
     readFile(new URL("../app/catalog-data.ts", import.meta.url), "utf8"),
+    readFile(new URL("../data/sources.json", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
+  const sources = JSON.parse(data);
   const fixedSourceUrls =
-    data.match(/github\.com\/[^"']+\/blob\/[a-f0-9]{40}\/AGENTS\.md/g) ?? [];
-  assert.equal(fixedSourceUrls.length, 17);
-  assert.match(data, /snapshotDate = "2026-07-25"/);
-  assert.match(data, /stars: 24439/);
+    data.match(/github\.com\/[^"']+\/blob\/[a-f0-9]{40}\/agents\.md/gi) ?? [];
+  assert.equal(fixedSourceUrls.length, 100);
+  assert.equal(sources.length, 100);
+  assert.equal(new Set(sources.map((source) => source.repo)).size, 100);
+  assert.match(catalogModule, /snapshotDate = "2026-07-25"/);
   assert.match(css, /--orange:\s*#ff5429/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(page, /<CatalogClient \/>/);

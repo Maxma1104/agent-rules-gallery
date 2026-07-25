@@ -12,7 +12,10 @@
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "check": "npm run lint && npm test",
+    "sources:verify": "node scripts/verify-sources.mjs",
+    "sources:verify-remote": "node scripts/verify-sources.mjs --remote",
+    "sources:check-upstream": "node scripts/verify-sources.mjs --check-upstream",
+    "check": "npm run sources:verify && npm run lint && npm test",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {

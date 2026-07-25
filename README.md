@@ -7,7 +7,7 @@
 Real instruction files from serious open-source repositories—indexed by stack,
 scope, and safety pattern. Every example points to a fixed source commit.
 
-[Browse the gallery](#browse-the-founding-index) ·
+[Browse the gallery](#browse-selected-sources) ·
 [Study the patterns](#what-the-index-measures) ·
 [Contribute a source](CONTRIBUTING.md) ·
 [Read the methodology](docs/METHODOLOGY.md)
@@ -31,14 +31,14 @@ This project takes a stricter route:
 - separate recurring patterns from claims about effectiveness;
 - help people build a small starting file they can adapt to their repository.
 
-The founding index contains **17 verified sources**, **8 descriptive rule
+The index contains **100 verified sources**, **8 descriptive rule
 patterns**, and **0 invented examples**.
 
 > [!IMPORTANT]
 > Repository stars are captured only to help discovery. They are not treated as
 > evidence that an `AGENTS.md` file is effective.
 
-## Browse the founding index
+## Browse selected sources
 
 | Repository | Stack | What makes the file interesting | Source |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ patterns**, and **0 invented examples**.
 | `DataDog/stratus-red-team` | Go | A focused 21-line contribution guide | [fixed commit](https://github.com/DataDog/stratus-red-team/blob/52db2f8bbbc85ca7c4292f0035180fc4fa8bfdb0/AGENTS.md) |
 | `kubernetes-sigs/cluster-api-provider-openstack` | Go | Legal requirements, PR labels, Make targets | [fixed commit](https://github.com/kubernetes-sigs/cluster-api-provider-openstack/blob/34b7418d9df92dbb909d5c49965d1af0e2c5c83c/AGENTS.md) |
 
-The interactive gallery includes all founding sources, filters, source metadata,
+The interactive gallery includes all 100 sources, filters, source metadata,
 pattern counts, and a stack-aware starter builder.
 
 ## What the index measures
@@ -81,8 +81,13 @@ See [the methodology](docs/METHODOLOGY.md) for inclusion and evidence rules.
 │   ├── catalog-client.tsx  # search, filters, patterns, starter builder
 │   ├── globals.css         # responsive visual system
 │   └── page.tsx
+├── data/
+│   └── sources.json        # 100 fixed sources plus integrity fingerprints
 ├── docs/
 │   └── METHODOLOGY.md
+├── scripts/
+│   ├── discover-sources.mjs
+│   └── verify-sources.mjs
 ├── tests/
 │   └── rendered-html.test.mjs
 ├── AGENTS.md
@@ -105,6 +110,12 @@ Before opening a pull request:
 npm run check
 ```
 
+Verify every pinned source against GitHub:
+
+```bash
+npm run sources:verify-remote
+```
+
 ## Road to the public launch
 
 - [x] Source-backed founding index
@@ -112,8 +123,8 @@ npm run check
 - [x] Repeated-pattern view
 - [x] Stack-aware starter builder
 - [x] Responsive and reduced-motion support
-- [ ] Expand to 100 reviewed sources
-- [ ] Add automated upstream-change detection
+- [x] Expand to 100 reviewed sources
+- [x] Add automated upstream-change detection
 - [ ] Publish an installable starter CLI
 - [ ] Add measured before/after evaluations without replacing source evidence
 

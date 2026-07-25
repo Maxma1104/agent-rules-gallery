@@ -1,0 +1,36 @@
+name: Verify source index
+
+on:
+  pull_request:
+    paths:
+      - "data/sources.json"
+      - "scripts/verify-sources.mjs"
+      - ".github/workflows/verify-sources.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "data/sources.json"
+      - "scripts/verify-sources.mjs"
+      - ".github/workflows/verify-sources.yml"
+  schedule:
+    - cron: "17 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate source records
+        run: node scripts/verify-sources.mjs
+      - name: Verify pinned GitHub content
+        run: node scripts/verify-sources.mjs --remote
+      - name: Detect upstream changes
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/verify-sources.mjs --check-upstream

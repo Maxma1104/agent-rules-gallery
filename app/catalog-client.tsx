@@ -134,7 +134,7 @@ function ExampleCard({ example, index }: { example: AgentExample; index: number 
 export function CatalogClient() {
   const [query, setQuery] = useState("");
   const [language, setLanguage] = useState<(typeof languageOrder)[number]>("All");
-  const [visibleCount, setVisibleCount] = useState(9);
+  const [visibleCount, setVisibleCount] = useState(12);
   const [stack, setStack] = useState<keyof typeof stackPresets>("TypeScript / Next.js");
   const [generatorOptions, setGeneratorOptions] = useState({
     safety: true,
@@ -261,7 +261,7 @@ export function CatalogClient() {
             <p><b>12</b><span>Never discard user changes.</span></p>
           </div>
           <div className="artifact-stamp">
-            <span>17</span>
+            <span>100</span>
             VERIFIED
             <br />
             SOURCES
@@ -310,7 +310,7 @@ export function CatalogClient() {
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
-                setVisibleCount(9);
+                setVisibleCount(12);
               }}
               placeholder="Search repository, stack, or rule..."
             />
@@ -324,7 +324,7 @@ export function CatalogClient() {
                 className={language === item ? "active" : ""}
                 onClick={() => {
                   setLanguage(item);
-                  setVisibleCount(9);
+                  setVisibleCount(12);
                 }}
               >
                 {item}
@@ -353,9 +353,9 @@ export function CatalogClient() {
           <button
             type="button"
             className="load-more"
-            onClick={() => setVisibleCount((count) => count + 9)}
+            onClick={() => setVisibleCount((count) => count + 12)}
           >
-            Load {Math.min(9, filtered.length - visibleCount)} more sources
+            Load {Math.min(12, filtered.length - visibleCount)} more sources
             <span aria-hidden="true">＋</span>
           </button>
         )}
@@ -368,7 +368,7 @@ export function CatalogClient() {
             <h2>The useful parts repeat.</h2>
             <p>
               Frequency is descriptive, not proof of effectiveness. These counts come only from
-              the verified founding index.
+              the verified source index.
             </p>
           </div>
         </div>

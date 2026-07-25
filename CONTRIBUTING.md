@@ -13,10 +13,12 @@ A source is eligible when:
 5. the summary describes what is present without claiming measured
    effectiveness.
 
-Add the entry to `app/catalog-data.ts`, then run:
+Add the entry to `data/sources.json`, including the fixed-source and observed
+upstream fingerprints. Then run:
 
 ```bash
 npm run check
+npm run sources:verify-remote
 ```
 
 In your pull request, explain:
